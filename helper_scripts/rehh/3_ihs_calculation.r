@@ -2,7 +2,7 @@ library(ggplot2)
 library(rehh)
 library(vcfR)
 
-# Should be run per-chromosome for a given population
+# Should be run per-chromosome for a given population (ideally in a slurm array)
 
 cat("Parsing command-line arguments...\n")
 args <- commandArgs(trailingOnly = TRUE)
@@ -11,7 +11,6 @@ polarize <- args[2] # should almost always be set to true. If not, review docs f
 outdir <- args[3]
 chrom_id <- args[4]
 
-# Scan vcf
 # Load input files for single chromosome
 hh <- data2haplohh(hap_file = vcf_fpath, polarize_vcf = polarize, vcf_reader = "vcfR")
 # Calculate and Integrate EHH
