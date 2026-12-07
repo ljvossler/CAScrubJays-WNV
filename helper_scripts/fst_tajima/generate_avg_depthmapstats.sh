@@ -63,8 +63,8 @@ fi
 
 
 # Set some key variables
-POP1=alljays_pre
-POP2=alljays_post
+POP1=alljays_pre_nomaf
+POP2=alljays_post_nomaf
 POPS=${POP1}_${POP2}
 WIN=50000
 

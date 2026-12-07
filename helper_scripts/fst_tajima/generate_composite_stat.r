@@ -47,6 +47,9 @@ write.table(top_1_windows, file.path(outdir, paste0(outprefix,".composite_score.
 
 
 # write full table to tsv
+# save highest_composite under cutoff 0.99
+cutoff <- quantile(df_1$composite_score, 0.99)
+df_clean$highest_composite <- df_clean$composite_score >= cutoff
 write.table(df_clean, file.path(outdir, paste0(outprefix,".composite_score.additive.tsv")), sep = "\t", row.names = FALSE, quote = FALSE)
 
 df_0.1$highlight_group <- "None"

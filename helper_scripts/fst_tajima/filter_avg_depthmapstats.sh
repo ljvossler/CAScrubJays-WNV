@@ -2,8 +2,8 @@
 
 # An outline of how to filter FST and Tajima outputs by depth and mapability. To be referenced after generate_avg_depthstats.sh.
 
-POP1=alljays_pre
-POP2=alljays_post2015
+POP1=alljays_pre_nomaf
+POP2=alljays_post_nomaf
 POPS=${POP1}_${POP2}
 WIN=50000
 
@@ -37,8 +37,8 @@ BAMFILE="${OUTPUT_DEPTH_FST}"
 awk '{print $1, ($2+25000)}' "${BAMFILE}" > "${BAMFILE}.midpos"
 
 for sp in "${species[@]}"; do
-    FSTFILE="${OUTDIR}/analyses/fst/${sp}_pre_${sp}_post2015/${WIN}/${sp}_pre_${sp}_post2015.${WIN}.fst"
-    OUTFILE="${OUTDIR}/analyses/fst/${sp}_pre_${sp}_post2015/${WIN}/${sp}_pre_${sp}_post2015.${WIN}.fst.depthfiltered"
+    FSTFILE="${OUTDIR}/analyses/fst/${sp}_pre_nomaf_${sp}_post_nomaf/${WIN}/${sp}_pre_nomaf_${sp}_post_nomaf.${WIN}.fst"
+    OUTFILE="${OUTDIR}/analyses/fst/${sp}_pre_nomaf_${sp}_post_nomaf/${WIN}/${sp}_pre_nomaf_${sp}_post_nomaf.${WIN}.fst.depthfiltered"
     grep "${CHRLEAD}" ${FSTFILE} | grep -v "${MTCODE}" > "${FSTFILE}.autosomes"
 
     awk '
@@ -131,8 +131,8 @@ BAMFILE="${OUTPUT_MAP_FST}"
 awk '{print $1, ($2+25000)}' "${BAMFILE}" > "${BAMFILE}.midpos"
 
 for sp in "${species[@]}"; do
-    FSTFILE="${OUTDIR}/analyses/fst/${sp}_pre_${sp}_post2015/${WIN}/${sp}_pre_${sp}_post2015.${WIN}.fst.depthfiltered"
-    OUTFILE="${OUTDIR}/analyses/fst/${sp}_pre_${sp}_post2015/${WIN}/${sp}_pre_${sp}_post2015.${WIN}.fst.depthmapfiltered"
+    FSTFILE="${OUTDIR}/analyses/fst/${sp}_pre_nomaf_${sp}_post_nomaf/${WIN}/${sp}_pre_nomaf_${sp}_post_nomaf.${WIN}.fst.depthfiltered"
+    OUTFILE="${OUTDIR}/analyses/fst/${sp}_pre_nomaf_${sp}_post_nomaf/${WIN}/${sp}_pre_nomaf_${sp}_post_nomaf.${WIN}.fst.depthmapfiltered"
     grep "${CHRLEAD}" ${FSTFILE} | grep -v "${MTCODE}" > "${FSTFILE}.autosomes"
 
     awk '
@@ -199,7 +199,7 @@ done
 
 # FST
 for sp in "${species[@]}"; do 
-    input="${OUTDIR}/analyses/fst/${sp}_pre_${sp}_post2015/${WIN}/${sp}_pre_${sp}_post2015.${WIN}.fst.depthmapfiltered"
+    input="${OUTDIR}/analyses/fst/${sp}_pre_nomaf_${sp}_post_nomaf/${WIN}/${sp}_pre_nomaf_${sp}_post_nomaf.${WIN}.fst.depthmapfiltered"
     echo -e "region\tchromo\tposition\tNsites\tfst" | cat - ${input} > ${input}.headered
     source ${SCRIPTDIR}/Genomics-Main/C_SelectionAnalysis/fst/fst.filteredfiles.sh -p params_fst.sh -f ${input}.headered
 done
@@ -211,7 +211,7 @@ COLOR1="#4EAFAF"
 COLOR2="#FF817E"
 preinput="${OUTDIR}/analyses/thetas/${POP1}/${WIN}/${POP1}.theta.thetasWindow.pestPG.depthmapfiltered"
 postinput="${OUTDIR}/analyses/thetas/${POP2}/${WIN}/${POP2}.theta.thetasWindow.pestPG.depthmapfiltered"
-filtered_diff_file="${OUTDIR}/analyses/tajima/${species[0]}_tajimadiff.depthmapfiltered.post2015.txt"
+filtered_diff_file="${OUTDIR}/analyses/tajima/${species[0]}_tajimadiff.depthmapfiltered.no_maf.txt"
 (echo -e "chromo\tposition\tTajima"; awk 'BEGIN {OFS="\t"} NR==FNR && FNR>1 {data[$2,$3] = $9; next} FNR>1 && ($2,$3) in data {print $2, $3, $9 - data[$2,$3]}' ${preinput} ${postinput}) >> $filtered_diff_file
 cp ${filtered_diff_file} "${filtered_diff_file}.numchrom" 
 # Replace chromosome names if conversion file is provided
@@ -231,7 +231,3 @@ Rscript "${SCRIPTDIR}/Genomics-Main/general_scripts/manhattanplot.filteredfiles.
     "${OUTDIR}" "${COLOR1}" "${COLOR2}" "${CUTOFF}" "${Z_OUT}" "Tajima" "${CHR_FILE}"
 
 echo "Script completed successfully!"
-
-
-# Violin Plotting
-#==========================
