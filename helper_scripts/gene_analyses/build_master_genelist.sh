@@ -3,7 +3,7 @@
 #=========================================
 source ../../params_base.sh
 
-OUTNAME=alljays_pre_alljays_post_nomaf
+OUTNAME=alljays_pre_nomaf_alljays_post_nomaf
 WIN=50000
 STAT_DIR="${OUTDIR}/analyses/composite_stat/${OUTNAME}"
 
@@ -140,7 +140,7 @@ rm "${PRE_IHS}.intersect.tmp" "${POST_IHS}.intersect.tmp" "${RSB}.intersect.tmp"
 
 
 
-FINAL_MASTER="${OUTDIR}/analyses/${OUTNAME}_master_genelist.bed"
+FINAL_MASTER="${STAT_DIR}/${OUTNAME}_master_genelist.bed"
 
 # Prep VIP Data
 #=========================================
