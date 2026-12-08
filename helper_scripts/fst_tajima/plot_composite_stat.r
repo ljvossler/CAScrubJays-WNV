@@ -71,11 +71,9 @@ ggplot(plot_data, aes(x = BPcum, y = !!sym(metric))) +
   ) +
   annotate(
     geom = "label",
-    x = 4.0,              # Your specific x position
-    y = 25,               # Your specific y position
-    label = "Target Zone",
-    fill = "lightyellow", # Box background color
-    color = "black"       # Text color
+    x = c(2.0, 4.0, 5.2),                 # Specific x positions
+    y = c(32, 22, 14),                    # Specific y positions
+    label = c("test1", "test2", "test3")
   )
 
 ggsave(filename = paste0(input, ".nosigline.png"), 
