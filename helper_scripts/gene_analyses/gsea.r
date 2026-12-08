@@ -25,20 +25,20 @@ outname <- args[7]
 
 genelist_df <- read.table(genelist, header=1, sep="\t")
 
-metric_scores <- genelist_df[c("human_gene_name", metric)]
+metric_scores <- genelist_df[c("gene_name", metric)]
 
 cat("Sorting input data...\n")
 
 metric_scores_nona <- metric_scores %>% drop_na()
 
-labeled_meric_scores <- metric_scores_nona[[2]]
+labeled_metric_scores <- metric_scores_nona[[2]]
 names(labeled_metric_scores) <- clean_df[[1]]
 
-sorted_cs_scores <- sort(labeled_cs_scores, decreasing=TRUE)
-sorted_cs_scores <- sorted_cs_scores[!duplicated(names(sorted_cs_scores))]
+sorted_metric_scores <- sort(labeled_metric_scores, decreasing=TRUE)
+sorted_metric_scores <- sorted_metric_scores[!duplicated(names(sorted_metric_scores))]
 
 cat("Performing gseGO analysis...\n")
-ego2 <- gseGO(geneList     = sorted_cs_scores,
+ego2 <- gseGO(geneList     = sorted_metric_scores,
               OrgDb        = org.Hs.eg.db,
               ont          = "ALL",
               minGSSize    = 100,
