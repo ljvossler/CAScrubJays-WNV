@@ -74,7 +74,8 @@ ggplot(plot_data, aes(x = BPcum, y = !!sym(metric))) +
     y = 20,                    # Specific y positions
     label = c('ACADS', 'ANO3', 'ANO5', 'BDNF', 'BICDL1', 'CABP1', 'CCDC34', 'CIT', 'DDX11', 'DHX9', 
               'DOCK11', 'FANCF', 'GAS2', 'GCN1', 'HEBP2', 'KIF18A', 'LGR4', 'LUZP2', 'METTL15', 'MLEC', 
-              'RAB35', 'RC3H1', 'SLC17A6', 'SLC5A12', 'SPPL3', 'SVIP', 'UNC119B', 'WASHC1', 'WDR44', 'ZBTB37')
+              'RAB35', 'RC3H1', 'SLC17A6', 'SLC5A12', 'SPPL3', 'SVIP', 'UNC119B', 'WASHC1', 'WDR44', 'ZBTB37'),
+    size=5
   )
 
 ggsave(filename = paste0(input, ".nosigline.png"), 
