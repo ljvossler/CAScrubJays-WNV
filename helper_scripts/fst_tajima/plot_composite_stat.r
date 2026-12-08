@@ -75,7 +75,7 @@ ggplot(plot_data, aes(x = BPcum, y = !!sym(metric))) +
           79915912.5, 5688684.5, 9701307.5, 7086902.0, 7152587.5, 10694326.5, 5720178.5, 9270366.0, 
           8963179.5, 7541497.0, 9333113.0, 10388295.0, 10725240.5, 5788836.0, 6978827.0, 8660824.0, 
           10325031.5, 7199748.5, 10374425.0, 79887018.0, 9639232.0, 5738621.0),                 # Specific x positions
-    y = 25,                    # Specific y positions
+    y = 20,                    # Specific y positions
     label = c('ACADS', 'ANO3', 'ANO5', 'BDNF', 'BICDL1', 'CABP1', 'CCDC34', 'CIT', 'DDX11', 'DHX9', 
               'DOCK11', 'FANCF', 'GAS2', 'GCN1', 'HEBP2', 'KIF18A', 'LGR4', 'LUZP2', 'METTL15', 'MLEC', 
               'RAB35', 'RC3H1', 'SLC17A6', 'SLC5A12', 'SPPL3', 'SVIP', 'UNC119B', 'WASHC1', 'WDR44', 'ZBTB37')
