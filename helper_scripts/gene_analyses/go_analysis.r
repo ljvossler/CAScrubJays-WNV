@@ -19,8 +19,8 @@ outdir <- args[1]
 geneset <- args[2]
 background <- args[3]
 key_type <- args[4]
-pval <- args[5]
-qval <- args[6]
+pval <- as.numeric(args[5])
+qval <- as.numeric(args[6])
 outname <- args[7]
 
 geneset_vec <- readLines(geneset)
