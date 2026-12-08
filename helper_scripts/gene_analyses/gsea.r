@@ -32,7 +32,7 @@ cat("Sorting input data...\n")
 metric_scores_nona <- metric_scores %>% drop_na()
 
 labeled_metric_scores <- metric_scores_nona[[2]]
-names(labeled_metric_scores) <- clean_df[[1]]
+names(labeled_metric_scores) <- metric_scores_nona[[1]]
 
 sorted_metric_scores <- sort(labeled_metric_scores, decreasing=TRUE)
 sorted_metric_scores <- sorted_metric_scores[!duplicated(names(sorted_metric_scores))]
