@@ -77,7 +77,7 @@ ggplot(plot_data, aes(x = BPcum, y = !!sym(metric))) +
               'RAB35', 'RC3H1', 'SLC17A6', 'SLC5A12', 'SPPL3', 'SVIP', 'UNC119B', 'WASHC1', 'WDR44', 'ZBTB37'),
     size=5
   ) +
-  coord_cartesian(xlim = c(576053440, 600000000))
+  coord_cartesian(xlim = c(576053440, 666000000))
 
 ggsave(filename = paste0(input, ".nosigline_chr5_zoomed.png"), 
        width = 20, height = 5, units = "in")
