@@ -41,9 +41,7 @@ cat("Performing gseGO analysis...\n")
 ego2 <- gseGO(geneList     = sorted_metric_scores,
               OrgDb        = org.Hs.eg.db,
               ont          = "ALL",
-              minGSSize    = 100,
-              maxGSSize    = 100000,
-              pvalueCutoff = p_val,
+              pvalueCutoff = pval,
               keyType       = key_type,
               scoreType    = "std")
 
@@ -51,19 +49,19 @@ ego2 <- gseGO(geneList     = sorted_metric_scores,
 cat("Performing MSigDB GSEA...\n")
 H_t2g <- msigdbr(species = "Homo sapiens", collection = "H") |>
   dplyr::select(gs_name, gene_symbol)
-em_H <- GSEA(sorted_metric_scores, TERM2GENE = H_t2g, pvalueCutoff = p_val)
+em_H <- GSEA(sorted_metric_scores, TERM2GENE = H_t2g, pvalueCutoff = pval)
 
 C3_t2g <- msigdbr(species = "Homo sapiens", collection = "C3") |>
   dplyr::select(gs_name, gene_symbol)
-em_C3 <- GSEA(sorted_metric_scores, TERM2GENE = C3_t2g, pvalueCutoff = p_val)
+em_C3 <- GSEA(sorted_metric_scores, TERM2GENE = C3_t2g, pvalueCutoff = pval)
 
 C5_t2g <- msigdbr(species = "Homo sapiens", collection = "C5") |>
   dplyr::select(gs_name, gene_symbol)
-em_C5 <- GSEA(sorted_metric_scores, TERM2GENE = C5_t2g, pvalueCutoff = p_val)
+em_C5 <- GSEA(sorted_metric_scores, TERM2GENE = C5_t2g, pvalueCutoff = pval)
 
 C7_t2g <- msigdbr(species = "Homo sapiens", collection = "C7") |>
   dplyr::select(gs_name, gene_symbol)
-em_C7 <- GSEA(sorted_metric_scores, TERM2GENE = C7_t2g, pvalueCutoff = p_val)
+em_C7 <- GSEA(sorted_metric_scores, TERM2GENE = C7_t2g, pvalueCutoff = pval)
 
 
 cat("Saving outputs to file...\n")
