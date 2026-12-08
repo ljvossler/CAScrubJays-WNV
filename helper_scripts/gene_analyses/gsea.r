@@ -67,6 +67,19 @@ em_C7 <- GSEA(sorted_metric_scores, TERM2GENE = C7_t2g, pvalueCutoff = p_val)
 
 
 cat("Saving outputs to file...\n")
+ego2_df <- as.data.frame(ego2)
+write.table(ego2_df, file = paste0(outdir, "/" , outname, "_gseGO.tsv"), sep = '\t')
 
+emH_df <- as.data.frame(em_H)
+write.table(emH_df, file = paste0(outdir, "/" , outname, "_emH.tsv"), sep = '\t')
+
+emC3_df <- as.data.frame(em_C3)
+write.table(emC3_df, file = paste0(outdir, "/" , outname, "_emC3.tsv"), sep = '\t')
+
+emC5_df <- as.data.frame(em_C5)
+write.table(emC5_df, file = paste0(outdir, "/" , outname, "_emC5.tsv"), sep = '\t')
+
+emC7_df <- as.data.frame(em_C7)
+write.table(emC7_df, file = paste0(outdir, "/" , outname, "_emC7.tsv"), sep = '\t')
 
 cat("DONE!\n")
