@@ -23,7 +23,7 @@ key_type <- args[4] # usually always SYMBOL
 pval <- as.numeric(args[5])
 outname <- args[7]
 
-genelist_df <- read.table(genelist, header=1)
+genelist_df <- read.table(genelist, header=1, sep="\t")
 
 metric_scores <- genelist_df[c("human_gene_name", metric)]
 
