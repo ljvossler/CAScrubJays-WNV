@@ -20,7 +20,7 @@ genelist <- args[2] # This should be a tab-separated file containing all genes i
                     # Should also have a column with mapped human gene ids
 metric <- args[3] # Should match a column name of a stat in the file you want
 key_type <- args[4] # usually always SYMBOL
-pval <- args[5]
+pval <- as.numeric(args[5])
 outname <- args[7]
 
 genelist_df <- read.table(genelist, header=1)
