@@ -17,7 +17,6 @@ cat("Parsing command-line arguments...\n")
 args <- commandArgs(trailingOnly = TRUE)
 outdir <- args[1]
 genelist <- args[2] # This should be a tab-separated file containing all genes in your organism including any stats of interest (composite FST/TD, RSB, XPEHH, etc).
-                    # Should also have a column with mapped human gene ids
 metric <- args[3] # Should match a column name of a stat in the file you want
 key_type <- args[4] # usually always SYMBOL
 pval <- as.numeric(args[5])

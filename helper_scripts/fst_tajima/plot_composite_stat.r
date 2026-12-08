@@ -59,16 +59,24 @@ ggplot(plot_data, aes(x = BPcum, y = !!sym(metric))) +
   scale_color_manual(values = rep(c(color1, color2), length.out = length(unique(plot_data$chromo)))) +
   scale_x_continuous(labels = axisdf$chromo, breaks = axisdf$center, guide = guide_axis(n.dodge = 2)) +
   scale_y_continuous(expand = c(0, 0)) +
-  labs(x = "Chromosome", y = metric) +
-  geom_hline(yintercept = cutoff) +
+  labs(x = "Chromosome", y = "Composite Statistic") +
+  #geom_hline(yintercept = cutoff) +
   theme_bw(base_size = 22) +
   theme(
     plot.title = element_text(hjust = 0.5),
     legend.position = "none",
-    panel.border = element_blank(),
+    #panel.border = element_blank(),
     panel.grid.major.x = element_blank(),
     panel.grid.minor.x = element_blank()
+  ) +
+  annotate(
+    geom = "label",
+    x = 4.0,              # Your specific x position
+    y = 25,               # Your specific y position
+    label = "Target Zone",
+    fill = "lightyellow", # Box background color
+    color = "black"       # Text color
   )
 
-ggsave(filename = paste0(input, ".sigline.png"), 
+ggsave(filename = paste0(input, ".nosigline.png"), 
        width = 20, height = 5, units = "in")
