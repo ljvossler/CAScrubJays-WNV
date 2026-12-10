@@ -230,4 +230,7 @@ echo "Generating Manhattan plot from ${Z_OUT}..."
 Rscript "${SCRIPTDIR}/Genomics-Main/general_scripts/manhattanplot.filteredfiles.tajimadiff.r" \
     "${OUTDIR}" "${COLOR1}" "${COLOR2}" "${CUTOFF}" "${Z_OUT}" "Tajima" "${CHR_FILE}"
 
+# Run a quick T-Test to see if significant difference in TD between pops
+Rscript "${SCRIPTDIR}/Genomics-Main/C_SelectionAnalysis/tajima/tajimadiff_ttest.r" --pop1_file ${preinput} --pop2_file ${postinput} -o ${OUTDIR}/analyses/tajima
+
 echo "Script completed successfully!"
